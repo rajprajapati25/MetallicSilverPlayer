@@ -1,0 +1,6 @@
+{
+  "name": "Metallic Silver Player",
+  "description": "A high-fidelity digital audio player and synthesizer wrapper encased in a dramatic rippling electric liquid-silver border effect, featuring procedural ambient generation and raw spectrum analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

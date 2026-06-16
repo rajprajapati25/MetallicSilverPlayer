@@ -1,0 +1,362 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-silver-bright: #f3f4f6;
+  --color-silver-medium: #9ca3af;
+  --color-silver-dark: #4b5563;
+}
+
+/* Custom Variant Setup */
+@custom-variant dark (&:is(.dark *));
+
+/* CSS Variables */
+:root {
+  --electric-border-color: #c0c0c0;
+  --electric-light-color: rgb(210, 210, 210);
+  --gradient-color: rgba(192, 192, 192, 0.15);
+  --color-neutral-900: #0a0a0a;
+  --silver-bright: #f8fafc;
+  --silver-medium: #94a3b8;
+  --silver-dark: #475569;
+  
+  /* Fallbacks for custom properties */
+  --background: oklch(0.08 0 0); /* ultra dark metallic */
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.12 0 0);
+  --card-foreground: oklch(0.95 0 0);
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: rgba(192, 192, 192, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #030303;
+  color: oklch(0.985 0 0);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Main container */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  position: relative;
+  background: radial-gradient(circle at 50% 50%, #15161c 0%, #050508 100%);
+}
+
+/* SVG positioning */
+.svg-container {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Card container */
+.card-container {
+  padding: 2px;
+  border-radius: 28px;
+  position: relative;
+  background: linear-gradient(-30deg, var(--gradient-color), transparent, var(--gradient-color)),
+    linear-gradient(to bottom, var(--color-neutral-900), var(--color-neutral-900));
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9);
+}
+
+/* Inner container */
+.inner-container {
+  position: relative;
+}
+
+/* Border layers */
+.border-outer {
+  border: 2px solid rgba(192, 192, 192, 0.35);
+  border-radius: 28px;
+  padding-right: 4px;
+  padding-bottom: 4px;
+}
+
+.main-card {
+  width: 420px; /* Slightly widened from original 350 for robust player aesthetics */
+  height: 650px; /* Slightly lengthened from original 500 to snugly fit robust playback and visuals */
+  border-radius: 28px;
+  border: 2.5px solid var(--electric-border-color);
+  margin-top: -4px;
+  margin-left: -4px;
+  filter: url(#turbulent-displace); /* Dynamic liquifying silver filter! */
+  background: #0d0d11;
+  transition: border-color 0.3s ease;
+}
+
+/* Active breathing state when playing */
+.main-card-active {
+  animation: borderGlowPulse 3s infinite ease-in-out;
+}
+
+@keyframes borderGlowPulse {
+  0% { opacity: 0.9; }
+  50% { opacity: 1; filter: url(#turbulent-displace) drop-shadow(0 0 4px rgba(255, 255, 255, 0.2)); }
+  100% { opacity: 0.9; }
+}
+
+/* Glow effects */
+.glow-layer-1 {
+  border: 2.5px solid rgba(192, 192, 192, 0.5);
+  border-radius: 28px;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.glow-layer-2 {
+  border: 2.5px solid var(--electric-light-color);
+  border-radius: 28px;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+/* Overlay effects */
+.overlay-1 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 28px;
+  opacity: 0.8;
+  mix-blend-mode: overlay;
+  transform: scale(1.05);
+  filter: blur(14px);
+  background: linear-gradient(-30deg, white, transparent 35%, transparent 65%, white);
+  pointer-events: none;
+}
+
+#visualizer-stage-core {
+  width: -webkit-fill-available;
+  gap: 5px;
+  padding: 0px 20px;
+}
+#progress-container {
+  padding: 0px;
+}
+#playlist-panels {
+  padding: 5px;
+}
+#left-bottom-box {
+  padding: 8px;
+}
+#silver-boder-div {
+  padding: 0px;
+  width: -webkit-fill-available;
+  height: 700px;
+}
+#bottom-controler-button {
+  padding: 15px;
+}
+#control-deck-deck {
+  padding: 5px;
+}
+#scrubber-deck {
+  padding: 0px;
+}
+#image-art-work {
+  padding: 5px;
+}
+#footer-actions-deck {
+  padding: 0px 5px;
+}
+#footer-actions-deck-two {
+  padding: 0px 10px;
+}
+
+.overlay-2 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 28px;
+  opacity: 0.45;
+  mix-blend-mode: overlay;
+  transform: scale(1.08);
+  filter: blur(16px);
+  background: linear-gradient(-30deg, white, transparent 30%, transparent 70%, white);
+  pointer-events: none;
+}
+
+/* Background glow */
+.background-glow {
+  position: absolute;
+  width: 100%;
+  height: fit-content;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 28px;
+  filter: blur(36px);
+  transform: scale(1.12);
+  opacity: 0.25;
+  z-index: -1;
+  background: linear-gradient(-30deg, var(--silver-bright), transparent, var(--electric-border-color));
+  pointer-events: none;
+}
+
+/* Content container */
+.content-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+/* Content sections */
+.content-top {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  padding-bottom: 8px;
+}
+
+.content-bottom {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  padding-top: 8px;
+}
+
+/* Scrollbar glass component */
+.scrollbar-glass {
+  background: radial-gradient(47.2% 50% at 50.39% 88.37%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 100%),
+    rgba(255, 255, 255, 0.04);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 14px;
+  padding: 8px 16px;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.95);
+  cursor: pointer;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);
+}
+
+.scrollbar-glass:hover {
+  background: radial-gradient(47.2% 50% at 50.39% 88.37%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 100%),
+    rgba(255, 255, 255, 0.09);
+  transform: translateY(-1px);
+}
+
+.scrollbar-glass::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1px;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.48) 16.73%,
+    rgba(255, 255, 255, 0.08) 30.2%,
+    rgba(255, 255, 255, 0.08) 68.2%,
+    rgba(255, 255, 255, 0.6) 81.89%
+  );
+  border-radius: inherit;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: xor;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+/* Typography styles */
+.title {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #f1f5f9;
+}
+
+.description {
+  opacity: 0.5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Divider line */
+.divider {
+  margin-top: auto;
+  border: none;
+  height: 1px;
+  background-color: #cbd5e1;
+  opacity: 0.12;
+  mask-image: linear-gradient(to right, transparent, black, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black, transparent);
+}
+
+/* Glassmorphic custom panels */
+.glass-panel {
+  background: rgba(20, 20, 25, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px);
+  border-radius: 20px;
+}
+
+/* Slider custom styles for beautiful audio knobs */
+input[type="range"] {
+  accent-color: #e2e8f0;
+  cursor: pointer;
+}
+
+/* Webkit scrollbar styler */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 10, 15, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
