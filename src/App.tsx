@@ -9,6 +9,13 @@ import { globalAudioEngine } from "./utils/AudioEngine";
 import MetallicPlayerCard from "./components/MetallicPlayerCard";
 import ControlDeck from "./components/ControlDeck";
 import PlaylistsView from "./components/PlaylistsView";
+import liquid_silver_cover from "../src/assets/images/liquid_silver_cover_1781327598330.jpg";
+import gallium_core_cover from "../src/assets/images/gallium_core_cover_1781327617149.jpg";
+import photo1614613535308 from "../src/assets/images/photo-1614613535308-eb5fbd3d2c17.jpg";
+import photo1518609878373 from "../src/assets/images/photo-1518609878373-06d740f60d8b.jpg";
+import photo1511671782779 from "../src/assets/images/photo-1511671782779-c97d3d27a1d4.jpg";
+import photo1508700115892 from "../src/assets/images/photo-1508700115892-45ecd05ae2ad.jpg";
+
 import { 
   Disc, Sliders, Volume2, HelpCircle, Flame, 
   CornerDownRight, CheckCircle2, ChevronRight, Share2, Info,
@@ -24,7 +31,7 @@ const INITIAL_TRACKS: Track[] = [
     genre: "AMBIENT",
     isGenerative: true,
     generativeType: "chime",
-    coverImage: "/src/assets/images/liquid_silver_cover_1781327598330.jpg",
+    coverImage: liquid_silver_cover,
   },
   {
     id: "gen-drone",
@@ -34,7 +41,7 @@ const INITIAL_TRACKS: Track[] = [
     genre: "DRONE",
     isGenerative: true,
     generativeType: "drone",
-    coverImage: "/src/assets/images/gallium_core_cover_1781327617149.jpg",
+    coverImage: gallium_core_cover,
   },
   {
     id: "gen-beats",
@@ -44,7 +51,7 @@ const INITIAL_TRACKS: Track[] = [
     genre: "BEATS",
     isGenerative: true,
     generativeType: "beat",
-    coverImage: "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&q=80&w=400",
+    coverImage: photo1614613535308,
   },
   {
     id: "gen-sparkles",
@@ -54,7 +61,7 @@ const INITIAL_TRACKS: Track[] = [
     genre: "SHIMMER",
     isGenerative: true,
     generativeType: "sparkle",
-    coverImage: "https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&q=80&w=400",
+    coverImage: photo1518609878373,
   },
   {
     id: "stream-lofi",
@@ -63,7 +70,7 @@ const INITIAL_TRACKS: Track[] = [
     duration: 372,
     url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
     genre: "CHILLOUT",
-    coverImage: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&q=80&w=400",
+    coverImage: photo1511671782779,
   },
   {
     id: "stream-cyber",
@@ -72,7 +79,7 @@ const INITIAL_TRACKS: Track[] = [
     duration: 502,
     url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
     genre: "CYBERPUNK",
-    coverImage: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&q=80&w=400",
+    coverImage: photo1508700115892,
   }
 ];
 
